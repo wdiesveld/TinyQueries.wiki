@@ -2,9 +2,33 @@ You can integrate TinyQueries with Swagger to create fast, well documented and e
 * create extremely fast response times
 * create an endpoint by only specifying a query - you only need to define WHAT content it should produce, and not HOW it should be produced.
 
-## Use case 1: extend existing PHP REST api with TinyQueries
+## Use case 1: create new REST api based on TinyQueries
 
 For this scenario it is assumed you already have a swagger-specification file. Currently we only support json-format. 
+Follow the steps below to setup the api:
 
-## Use case 2: create new REST api based on TinyQueries
+1. Install TinyQueries API version
+
+2. In your config.xml specify the path to your swagger file:
+
+    ```<api swagger = "/path/to/swagger.json" />```
+
+3. In your swagger.json file you can specify the query you want to connect to and endpoint. For example:
+
+    ```
+   "paths": {
+        "/users/{id}": {
+            "get": {
+		"x-tq-query": "users",
+                "description": "Selects info about a user",
+                ..
+             }
+         },
+         ..
+    }
+    ```
+ 
+## Use case 2: extend existing PHP REST api with TinyQueries
+
+.. todo ..
 

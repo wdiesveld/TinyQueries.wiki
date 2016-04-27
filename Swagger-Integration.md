@@ -13,13 +13,13 @@ Follow the steps below to setup the api:
 
     ```<api swagger = "/path/to/swagger.json" />```
 
-3. In your swagger.json file you can specify the query you want to connect to and endpoint. For example:
+3. In your swagger.json file you can specify the query you want to connect to and endpoint using the tag ```x-tq-query```. For example:
 
     ```
    "paths": {
         "/users/{id}": {
             "get": {
-		"x-tq-query": "users",
+                "x-tq-query": "users",
                 "description": "Selects info about a user",
                 ..
              }
